@@ -75,7 +75,7 @@ document.getElementById('date').value=new Date().toISOString().slice(0,10);
 document.getElementById('em').onchange=function(){document.getElementById('emz').style.display=this.checked?'block':'none'};
 document.getElementById('pr').onclick=function(){window.print()};
 document.getElementById('hd').onchange=function(){document.getElementById('ecart').style.display=this.checked?'block':'none'};
-var API='https://script.google.com/macros/s/AKfycbxuA0dCQK6-KOFTZ2vN5SN0c_4l6qSVhfpNXFCG2SDQMvp499bWTGwwWobKvAV8V0Bq/exec';
+var API='https://script.google.com/macros/s/AKfycbwTbUq1MyniKlW7PJGwoB36Rgq0AE7_4hkwflr-g31ZHU3thkcj2g-jZtMH5Yj47tcj/exec';
 fetch(API+'?action=liste').then(function(r){return r.json()}).then(function(j){
  if(!j.ok)throw new Error(j.erreur||'Réponse inattendue');
  var s=document.getElementById('app');
