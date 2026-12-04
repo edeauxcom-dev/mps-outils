@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Grille du boss — Socle IA (FPA FOAD)</title>
+<style>
+body{margin:0;background:#F3F6FB;font-family:Arial,Helvetica,sans-serif;color:#1F2A44}
+.w{max-width:900px;margin:0 auto;background:#fff}
+.h{background:#3560AC;color:#fff;padding:16px 22px}.h b{font-size:24px}
+.c{background:#C1462F;color:#fff;text-align:center;font-weight:bold;padding:5px;font-size:13px}
+.s{padding:6px 22px}h3{border-bottom:2px solid #3560AC;color:#2A4A80;padding-bottom:4px}
+label{font-weight:bold;font-size:13px;display:block;margin:8px 0 3px}
+input[type=text],input[type=date],select,textarea{width:100%;box-sizing:border-box;padding:7px;border:1px solid #B8C6E0;border-radius:6px;font-size:14px}
+table{width:100%;border-collapse:collapse}td,th{padding:7px;border-bottom:1px solid #DDD;vertical-align:top;font-size:14px;text-align:left}
+th{background:#23395B;color:#fff}.lv{text-align:center;width:70px}
+.NA{background:#FBDBD4}.ECA{background:#FBEACB}.A{background:#E3F2E1}.M{background:#DCEAF9}
+.g{border:2px solid #DB7E20;border-radius:10px;padding:12px;margin:12px 0;font-size:17px;font-weight:bold;text-align:center}
+.alert{background:#FFF4E5;border:2px solid #DB7E20;border-radius:10px;padding:10px;font-size:14px}
+canvas{border:1px solid #3560AC;border-radius:6px;touch-action:none;background:#fff}
+button{font-size:16px;font-weight:bold;border:0;border-radius:8px;padding:11px 20px;cursor:pointer}
+.p{background:#3560AC;color:#fff}.o{background:#78909C;color:#fff}
+small{color:#5A6B8C}
+.auto{background:#E3F2E1;border:2px solid #3F8F52;border-radius:10px;padding:10px;margin:10px 22px;font-size:14px}
+@media print{.noprint,button{display:none!important}body{background:#fff}.c{background:#C1462F!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}.h,th,.g{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style></head><body><div class="w">
+<div class="h"><b>🏆 Grille du boss — Socle IA</b><br>FPA FOAD · L'Atelier des 4D · La commande en 48 h</div>
+<div class="c">🔒 CONFIDENTIEL — RÉSERVÉ AU MENTOR</div>
+
+<div class="auto noprint">💾 <b>Enregistrement automatique :</b> quand vous cliquez sur « Valider et enregistrer », le PDF est rangé tout seul dans le dossier <b>ECF</b> de l'apprenant. Rien d'autre à faire.</div>
+<div class="s"><h3>🪪 Identification</h3>
+<label>Apprenant évalué *</label><select id="app"><option value="">Chargement de la liste…</option></select>
+<small>Le PDF sera enregistré dans le dossier ECF de cet apprenant.</small>
+<label>Mentor *</label><input type="text" id="mentor">
+<label>Date du débrief *</label><input type="date" id="date">
+<label><input type="checkbox" id="hd"> Dépôt rendu après les 48 h</label>
+<input type="text" id="ecart" placeholder="Écart (ex. 3 h)" style="display:none">
+<small>NA = Non acquis · ECA = En cours d'acquisition · A = Acquis · M = Maîtrisé. Aucune note chiffrée.</small><br><small>Un dépassement des 48 h est noté. Ce n'est jamais un motif de non acquis.</small></div>
+
+<div class="s"><h3>📋 Les 6 points</h3>
+<table id="t"><tr><th>Point</th><th class="lv">🔴 NA</th><th class="lv">🟠 ECA</th><th class="lv">🟢 A</th><th class="lv">🔵 M</th></tr></table></div>
+
+<div class="s"><div class="alert"><label style="margin:0"><input type="checkbox" id="vide"> Réponse vide ou manifestement écrite par l'IA</label>
+<small>Mise en garde formelle, puis reprise. Niveau global : non acquis.</small></div>
+<div class="g" id="glob">Niveau global : à compléter</div></div>
+
+<div class="s"><h3>✍️ Bilan</h3>
+<label>Points forts</label><textarea id="forts" rows="3"></textarea>
+<label>Points à reprendre / suite (la reprise est unique et accompagnée)</label><textarea id="axes" rows="3"></textarea></div>
+
+<div class="s"><h3>🖊️ Signature du mentor *</h3>
+<canvas id="sig" width="420" height="140"></canvas><br><small>Signez avec la souris, le stylet ou le doigt.</small><br><button class="o" id="eff" type="button">Effacer</button></div>
+
+<div class="s noprint"><h3>✉️ Copie pour l'apprenant (facultatif)</h3>
+<label><input type="checkbox" id="em"> Envoyer aussi le PDF par e-mail à l'apprenant</label>
+<div id="emz" style="display:none"><label>E-mail de l'apprenant</label><input type="text" id="emA" placeholder="prenom.nom@exemple.fr">
+<label>Votre e-mail (vous recevez une copie, l'apprenant peut vous répondre)</label><input type="text" id="emM" placeholder="mentor@exemple.fr">
+<small>Le message part de l'adresse de My Partner School, avec le PDF en pièce jointe.</small></div></div>
+
+<div class="s noprint" style="text-align:center;padding-bottom:22px"><button class="p" id="go" type="button">✅ Valider et enregistrer la grille</button>
+<div id="msg" style="margin-top:12px;font-size:14px"></div>
+<div style="margin-top:14px"><button class="o" id="pr" type="button">🖨️ Imprimer / enregistrer en PDF (secours)</button><br>
+<small>Secours si l'enregistrement automatique ne fonctionne pas : choisissez « Enregistrer au format PDF » dans la fenêtre d'impression, puis déposez le fichier dans le dossier ECF de l'apprenant.</small></div></div>
+<div style="background:#3560AC;color:#fff;text-align:center;padding:8px;font-size:12px">© MyPartner School 2026 - Tous droits réservés · * Les 4 D : AI Fluency Framework (Dakan, Feller, Anthropic), CC BY-NC-SA 4.0, adapté par My Partner School</div>
+</div>
+<script>
+var PTS=[
+['1. Réponse au client','2 pages au maximum et les 3 rubriques : ce que j\'ai compris, ce qui manque (avec les questions au client), ce que je propose (3 idées simples).'],
+['2. Délégation*','Le journal dit ce qui est confié à l\'IA et ce qui est gardé. Les choix tiennent la route.'],
+['3. Description*','Au moins une demande claire (contexte, objectif, public, format, contraintes), améliorée dans le journal.'],
+['4. Discernement*','Erreurs ou limites de l\'IA repérées et corrigées, avec une source.'],
+['5. Diligence*','Aucune donnée réelle dans l\'outil. L\'usage de l\'IA est dit.'],
+['6. Journal et travail personnel','Journal complet. La réponse est de l\'apprenant : on y reconnaît ses choix.']];
+var t=document.getElementById('t');
+PTS.forEach(function(p,i){var r=t.insertRow();
+ r.innerHTML='<td><b>'+p[0]+'</b><br><small>'+p[1]+'</small><br><input type="text" id="c'+i+'" placeholder="Constat (1 ou 2 exemples précis)" style="margin-top:5px"></td>'+
+ ['NA','ECA','A','M'].map(function(k){return '<td class="lv '+k+'"><input type="radio" name="p'+i+'" value="'+k+'"></td>'}).join('');});
+document.getElementById('date').value=new Date().toISOString().slice(0,10);
+document.getElementById('em').onchange=function(){document.getElementById('emz').style.display=this.checked?'block':'none'};
+document.getElementById('pr').onclick=function(){window.print()};
+document.getElementById('hd').onchange=function(){document.getElementById('ecart').style.display=this.checked?'block':'none'};
+var API='https://script.google.com/macros/s/AKfycbxuA0dCQK6-KOFTZ2vN5SN0c_4l6qSVhfpNXFCG2SDQMvp499bWTGwwWobKvAV8V0Bq/exec';
+fetch(API+'?action=liste').then(function(r){return r.json()}).then(function(j){
+ if(!j.ok)throw new Error(j.erreur||'Réponse inattendue');
+ var s=document.getElementById('app');
+ s.innerHTML='<option value="">— Choisir un apprenant dans la liste —</option>'+j.apprenants.map(function(a){return '<option value="'+a.id+'">'+a.nom+'</option>'}).join('');})
+ .catch(function(e){msg('Impossible de charger la liste des apprenants : '+e.message,1)});
+function lv(i){var x=document.querySelector('input[name=p'+i+']:checked');return x?x.value:''}
+function calc(){var rep=0,man=0;for(var i=0;i<6;i++){var v=lv(i);if(!v)rep++;else if(v=='NA'||v=='ECA')man++;}
+ var vide=document.getElementById('vide').checked,g=document.getElementById('glob');
+ if(rep&&!vide){g.className='g';g.style.background='#fff';g.textContent='Niveau global : à compléter ('+rep+' point(s) non renseigné(s))';return null}
+ var n=(vide||man>=3)?'N':(man>=1?'R':'A');
+ var m={A:['🟢 Acquis : socle validé','#E3F2E1'],R:['🟠 À reprendre : reprise accompagnée ciblée','#FBEACB'],N:['🔴 Non acquis : reprise accompagnée complète','#FBDBD4']}[n];
+ g.textContent='Niveau global : '+m[0];g.style.background=m[1];return {n:n,man:man}}
+document.addEventListener('change',calc);
+var cv=document.getElementById('sig'),cx=cv.getContext('2d'),dr=false,has=false;cx.lineWidth=2;cx.lineCap='round';
+function pos(e){var r=cv.getBoundingClientRect();return {x:(e.clientX-r.left)*cv.width/r.width,y:(e.clientY-r.top)*cv.height/r.height}}
+cv.onpointerdown=function(e){dr=true;has=true;var p=pos(e);cx.beginPath();cx.moveTo(p.x,p.y);cv.setPointerCapture(e.pointerId)};
+cv.onpointermove=function(e){if(!dr)return;var p=pos(e);cx.lineTo(p.x,p.y);cx.stroke()};
+cv.onpointerup=function(){dr=false};
+document.getElementById('eff').onclick=function(){cx.clearRect(0,0,cv.width,cv.height);has=false};
+function msg(t,bad){var m=document.getElementById('msg');m.style.color=bad?'#C1462F':'#2E7D32';m.innerHTML=t}
+document.getElementById('go').onclick=function(){
+ var app=document.getElementById('app'),mentor=document.getElementById('mentor').value.trim(),vide=document.getElementById('vide').checked;
+ if(!app.value||!mentor||!has)return msg('Choisissez l\'apprenant, indiquez le mentor et signez.',1);
+ var c=calc();if(!c)return msg('Renseignez les 6 points (ou cochez « réponse vide ou écrite par l\'IA »).',1);
+ var pts=PTS.map(function(p,i){return {titre:p[0],niveau:lv(i),commentaire:document.getElementById('c'+i).value}});
+ var d={apprenantId:app.value,apprenantNom:app.options[app.selectedIndex].text,mentor:mentor,date:document.getElementById('date').value,
+  horsDelai:document.getElementById('hd').checked,ecart:document.getElementById('ecart').value,points:pts,
+  alerte:vide?'Réponse vide ou manifestement écrite par l\'IA : mise en garde formelle, puis reprise.':'',
+  niveauGlobal:c.n,manquants:c.man,forts:document.getElementById('forts').value,axes:document.getElementById('axes').value,signature:cv.toDataURL('image/png'),
+  emailApprenant:document.getElementById('em').checked?document.getElementById('emA').value:'',emailMentor:document.getElementById('emM').value};
+ this.disabled=true;msg('Enregistrement en cours…');var b=this;
+ fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d)}).then(function(r){return r.json()}).then(function(j){
+  b.disabled=false;if(!j.ok)throw new Error(j.erreur||'Erreur inconnue');var r=j.resultat;
+  var ml=r.mail=='envoyé'?'<br>✉️ Copie envoyée à l\'apprenant.':(r.mail&&r.mail!='non'?'<br>⚠️ La grille est enregistrée, mais l\'e-mail n\'est pas parti ('+r.mail+').':'');msg('✅ Grille enregistrée dans le dossier de l\'apprenant : <a href="'+r.url+'" target="_blank" rel="noopener noreferrer">'+r.nom+'</a>'+ml)})
+  .catch(function(e){b.disabled=false;msg('Erreur : '+e.message,1)})};
+</script></body></html>
