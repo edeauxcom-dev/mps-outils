@@ -115,7 +115,7 @@ footer b{color:#fff;}
 }
 @media(max-width:760px){
   :root{--verre:rgba(17,50,79,.68);}
-  .a-logo{transform:translateX(50px);}
+  .a-logo{transform:translateX(75px);opacity:.7;}
   main.large,.n2 .grille,.n3 .grille{grid-template-columns:minmax(0,1fr);}
   main.large{gap:12px 0;}
   section h2{font-size:1.16rem;}
@@ -137,16 +137,28 @@ footer b{color:#fff;}
 <body>
 <svg class="fond" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
   <defs>
-    <linearGradient id="logo-base" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b3c64"/><stop offset=".55" stop-color="#17639c"/><stop offset="1" stop-color="#0d4472"/></linearGradient>
-    <radialGradient id="logo-h1"><stop offset="0" stop-color="#3d9fdd" stop-opacity=".75"/><stop offset="1" stop-color="#3d9fdd" stop-opacity="0"/></radialGradient>
-    <linearGradient id="logo-a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".2"/><stop offset="1" stop-color="#fff" stop-opacity=".04"/></linearGradient>
-    <linearGradient id="logo-b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#062a49" stop-opacity=".5"/><stop offset="1" stop-color="#062a49" stop-opacity=".12"/></linearGradient>
+    <linearGradient id="logo3d-base" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b3c64"/><stop offset=".55" stop-color="#17639c"/><stop offset="1" stop-color="#0d4472"/></linearGradient>
+    <radialGradient id="logo3d-h1"><stop offset="0" stop-color="#3d9fdd" stop-opacity=".75"/><stop offset="1" stop-color="#3d9fdd" stop-opacity="0"/></radialGradient>
+    <linearGradient id="logo3d-g"><stop offset="0" stop-color="#062743"/><stop offset=".05" stop-color="#12578c"/><stop offset=".15" stop-color="#8fcdf0"/><stop offset=".21" stop-color="#4fa6de"/><stop offset=".5" stop-color="#2479b5"/><stop offset=".82" stop-color="#0f4a78"/><stop offset=".95" stop-color="#07294a"/><stop offset="1" stop-color="#1f6da6"/></linearGradient>
+    <linearGradient id="logo3d-d"><stop offset="0" stop-color="#0a3355"/><stop offset=".04" stop-color="#1a659f"/><stop offset=".12" stop-color="#7cc4ee"/><stop offset=".18" stop-color="#3489c5"/><stop offset=".5" stop-color="#17609a"/><stop offset=".84" stop-color="#0a3a62"/><stop offset=".96" stop-color="#04203a"/><stop offset="1" stop-color="#2b80bc"/></linearGradient>
+    <linearGradient id="logo3d-o"><stop offset="0" stop-color="#031a30" stop-opacity="0"/><stop offset="1" stop-color="#031a30" stop-opacity=".62"/></linearGradient>
+    <linearGradient id="logo3d-q"><stop offset="0" stop-color="#031a30" stop-opacity=".62"/><stop offset="1" stop-color="#031a30" stop-opacity="0"/></linearGradient>
+    <linearGradient id="logo3d-t" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a3355"/><stop offset=".22" stop-color="#8fd0f3"/><stop offset=".36" stop-color="#3489c5"/><stop offset=".85" stop-color="#0c3f68"/><stop offset="1" stop-color="#06233d"/></linearGradient>
+    <linearGradient id="logo3d-v" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#031a30" stop-opacity=".5"/><stop offset="1" stop-color="#031a30" stop-opacity="0"/></linearGradient>
   </defs>
-  <path fill="url(#logo-base)" d="M0 0h1440v900H0z"/>
-  <ellipse cx="1080" cy="330" rx="800" ry="620" fill="url(#logo-h1)" opacity=".85"/>
-  <g class="a-logo"><path fill="url(#logo-a)" d="M720-160h190L520 1000H300z"/>
-  <path fill="url(#logo-b)" d="M720-160h190l420 1160h-220L815 170z"/></g>
-  <path fill="#fff" fill-opacity=".1" d="M-20 640h560l-14 40H-20z"/>
+  <path fill="url(#logo3d-base)" d="M0 0h1440v900H0z"/>
+  <ellipse cx="1080" cy="330" rx="800" ry="620" fill="url(#logo3d-h1)" opacity=".7"/>
+  <path fill="url(#logo3d-v)" d="M-20 684h1000v46H-20z"/><path fill="url(#logo3d-t)" d="M-20 640h1000v46H-20z"/>
+  <g class="a-logo">
+    <g transform="translate(815 -230) rotate(20)">
+      <path fill="url(#logo3d-q)" d="M104 0h96v1500h-96z"/><path fill="url(#logo3d-o)" d="M-160 0h56v1500h-56z"/>
+      <path fill="url(#logo3d-g)" d="M-105 0h210v1500h-210z"/>
+    </g>
+    <g transform="translate(815 -230) rotate(-20)">
+      <path fill="url(#logo3d-o)" d="M-235 0h131v1500h-131z"/><path fill="url(#logo3d-q)" d="M104 0h70v1500h-70z"/>
+      <path fill="url(#logo3d-d)" d="M-105 0h210v1500h-210z"/>
+    </g>
+  </g>
 </svg>
 
 <header class="hero">
