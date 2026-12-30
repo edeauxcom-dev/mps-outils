@@ -38,7 +38,7 @@
       padding:11px 20px;min-height:44px;font:700 .85rem 'DM Sans',sans-serif;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.15);}
     .appli-btn:hover{background:rgba(11,61,102,.8);}
     .appli-btn:focus-visible,.appli-aide button:focus-visible{outline:3px solid #f0b93a;outline-offset:2px;}
-    .appli-aide{margin:auto;border:none;border-radius:var(--radius);padding:1.6rem;width:min(420px,calc(100vw - 2rem));
+    .appli-aide{margin:auto;background:#fff;border:none;border-radius:var(--radius);padding:1.6rem;width:min(420px,calc(100vw - 2rem));
       box-shadow:0 20px 60px rgba(0,0,0,.3);color:var(--noir);}
     .appli-aide::backdrop{background:rgba(17,40,65,.55);}
     .appli-aide h2{font:600 1.3rem 'Outfit',sans-serif;margin-bottom:.3rem;}
