@@ -41,7 +41,7 @@
     .appli-aide{margin:auto;background:#fff;border:none;border-radius:var(--radius);padding:1.6rem;width:min(420px,calc(100vw - 2rem));
       box-shadow:0 20px 60px rgba(0,0,0,.3);color:var(--noir);}
     .appli-aide::backdrop{background:rgba(17,40,65,.55);}
-    .appli-aide h2{font:600 1.3rem 'Outfit',sans-serif;margin-bottom:.3rem;}
+    .appli-aide h2{text-shadow:none;font:600 1.3rem 'Outfit',sans-serif;margin-bottom:.3rem;}
     .appli-aide p{color:var(--gris);font-size:.88rem;margin-bottom:1rem;}
     .appli-aide ol{padding-left:1.3rem;margin-bottom:1.3rem;}
     .appli-aide li{font-size:.95rem;line-height:1.5;margin-bottom:.55rem;}
