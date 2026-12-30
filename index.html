@@ -39,18 +39,22 @@ button{cursor:pointer;}
 .hero p{font-size:1.06rem;color:#dcecf8;max-width:32em;}
 .toque{position:absolute;right:max(-30px,calc(50vw - 660px));top:-6px;width:min(560px,52vw);height:auto;}
 
-/* Recherche + équipes */
-.barre{position:relative;z-index:2;margin-top:-34px;}
-.cherche{display:flex;align-items:center;gap:12px;background:#fff;border-radius:22px;padding:0 20px;height:68px;box-shadow:0 14px 40px rgba(11,61,102,.22);}
+/* Barre « verre dépoli » : recherche + équipes, elle flotte au-dessus des outils quand on défile */
+.barre{position:sticky;top:12px;z-index:5;width:min(1240px,92vw);margin:-46px auto 36px;padding:12px;border-radius:28px;display:flex;gap:12px;}
+.barre,.cherche{--verre:rgba(255,255,255,.66);}
+.barre{background:var(--verre);-webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);border:1px solid rgba(255,255,255,.75);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 16px 40px rgba(11,61,102,.22);}
+.cherche{flex:1;display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.7);border-radius:18px;padding:0 18px;height:62px;}
 .cherche svg{flex:none;}
-.cherche input{flex:1;height:100%;border:0;outline:0;background:none;font-size:1.08rem;}
-.cherche input::placeholder{color:#66717f;}
+.cherche input{flex:1;height:100%;border:0;outline:0;background:none;font-size:1.06rem;}
+.cherche input::placeholder{color:#3a4553;opacity:1;}
 .cherche:focus-within{outline:3px solid var(--soleil);}
-.equipes{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:20px 0 34px;}
-.equipes button{min-height:58px;border:0;border-radius:18px;background:var(--cl);color:var(--c);font:600 1.02rem/1.15 'Outfit',sans-serif;display:flex;align-items:center;justify-content:center;gap:10px;padding:8px 12px;transition:background .15s,color .15s;}
-.equipes button span{font-size:1.35rem;}
+.equipes{display:flex;gap:8px;}
+.equipes button{min-height:58px;border:0;border-radius:18px;background:var(--cl);color:var(--c);font:600 1rem/1.15 'Outfit',sans-serif;display:flex;align-items:center;justify-content:center;gap:9px;padding:8px 16px;transition:background .15s,color .15s;}
+.equipes button span{font-size:1.3rem;}
 .equipes button:hover{box-shadow:inset 0 0 0 2px var(--c);}
 .equipes button[aria-pressed=true]{background:var(--c);color:#fff;}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.barre,.cherche{--verre:rgba(255,255,255,.96);}}
+@media(prefers-reduced-transparency:reduce){.barre,.cherche{--verre:#fff;}}
 
 /* Catégories dépliables (téléphone) */
 .pli h2{margin:0;}
@@ -102,6 +106,9 @@ footer{background:var(--bleu-nuit);color:#dcecf8;font-size:.88rem;padding:28px 0
 footer b{color:#fff;}
 
 @media(max-width:1080px){
+  .barre{display:contents;}
+  .cherche{position:sticky;top:10px;z-index:5;height:60px;border-radius:22px;margin:-34px max(4vw,16px) 0;background:var(--verre);-webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);border:1px solid rgba(255,255,255,.75);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 12px 32px rgba(11,61,102,.24);}
+  .equipes{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px max(4vw,16px) 30px;}
   main.large,.n3 .grille{grid-template-columns:repeat(2,minmax(0,1fr));}
 }
 @media(max-width:760px){
@@ -115,8 +122,7 @@ footer b{color:#fff;}
   .hero h1{margin-top:26px;max-width:8.5em;}
   .hero p{max-width:12.5em;font-size:1rem;}
   .toque{width:250px;right:-62px;top:78px;}
-  .cherche{height:60px;padding:0 16px;}
-  .equipes{grid-template-columns:1fr 1fr;margin:16px 0 26px;}
+  .equipes{grid-template-columns:1fr 1fr;margin-bottom:26px;}
   .equipes button{justify-content:flex-start;min-height:54px;font-size:.98rem;}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;}}
@@ -145,7 +151,7 @@ footer b{color:#fff;}
   </div>
 </header>
 
-<div class="large barre">
+<div class="barre">
   <label class="cherche">
     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#115a91" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.6-4.6"/></svg>
     <input type="search" id="search" placeholder="Rechercher dans tout le hub" aria-label="Rechercher dans tout le hub" autocomplete="off"/>
@@ -253,10 +259,15 @@ function render(){
     categorie(e, 'En préparation', e.cats.flatMap(c => c.outils.filter(o => !o.pret)), 'attente');
 }
 
-$('search').addEventListener('input', render);
+// La barre reste visible en défilant : on remonte au début des outils quand leur liste change
+function remonter(){
+  const y = $('contenu').getBoundingClientRect().top + scrollY - document.querySelector('.cherche').offsetHeight - 56;
+  if(scrollY > y) scrollTo(0, y);
+}
+$('search').addEventListener('input', () => { render(); remonter(); });
 $('equipes').addEventListener('click', ev => {
   const b = ev.target.closest('button'); if(!b) return;
-  equipe = b.dataset.team; memo.ecrire('hub-equipe', equipe); $('search').value = ''; render();
+  equipe = b.dataset.team; memo.ecrire('hub-equipe', equipe); $('search').value = ''; render(); remonter();
   $('equipes').querySelector(`[data-team=${equipe}]`).focus({preventScroll:true});
 });
 petit.addEventListener('change', render);

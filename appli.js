@@ -34,9 +34,9 @@
 
   const style = document.createElement('style');
   style.textContent = `
-    .appli-btn{margin-left:auto;background:#fff;color:var(--bleu-dark);border:none;border-radius:30px;
+    .appli-btn{margin-left:auto;background:rgba(11,61,102,.5);-webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%);color:#fff;border:1px solid rgba(255,255,255,.55);border-radius:30px;
       padding:11px 20px;min-height:44px;font:700 .85rem 'DM Sans',sans-serif;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.15);}
-    .appli-btn:hover{background:var(--bleu-light);}
+    .appli-btn:hover{background:rgba(11,61,102,.8);}
     .appli-btn:focus-visible,.appli-aide button:focus-visible{outline:3px solid #f0b93a;outline-offset:2px;}
     .appli-aide{margin:auto;border:none;border-radius:var(--radius);padding:1.6rem;width:min(420px,calc(100vw - 2rem));
       box-shadow:0 20px 60px rgba(0,0,0,.3);color:var(--noir);}
