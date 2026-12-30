@@ -41,13 +41,13 @@
     .appli-aide{margin:auto;border:none;border-radius:var(--radius);padding:1.6rem;width:min(420px,calc(100vw - 2rem));
       box-shadow:0 20px 60px rgba(0,0,0,.3);color:var(--noir);}
     .appli-aide::backdrop{background:rgba(17,40,65,.55);}
-    .appli-aide h2{font:800 1.15rem 'Syne',sans-serif;margin-bottom:.3rem;}
+    .appli-aide h2{font:600 1.3rem 'Outfit',sans-serif;margin-bottom:.3rem;}
     .appli-aide p{color:var(--gris);font-size:.88rem;margin-bottom:1rem;}
     .appli-aide ol{padding-left:1.3rem;margin-bottom:1.3rem;}
     .appli-aide li{font-size:.95rem;line-height:1.5;margin-bottom:.55rem;}
     .appli-aide button{width:100%;min-height:44px;border:none;border-radius:30px;background:var(--bleu-dark);color:#fff;
       font:700 .9rem 'DM Sans',sans-serif;cursor:pointer;}
-    @media(max-width:560px){.appli-btn{margin-left:0;width:100%;}}`;
+    @media(max-width:560px){.appli-btn{padding:0 14px;}}`;
   document.head.appendChild(style);
 
   const aide = document.createElement('dialog');
